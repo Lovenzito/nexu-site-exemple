@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+
+  <title>NexoMídia</title>
+  <rect width="64" height="64" rx="16" fill="#100b26"/>
+  <g transform="translate(12 10) rotate(38 20 22)">
+    <rect x="0" y="2" width="13" height="34" rx="6.5" fill="#8d68ff"/>
+    <rect x="14" y="10" width="13" height="34" rx="6.5" fill="#ff784b"/>
+    <rect x="28" y="2" width="13" height="34" rx="6.5" fill="#90df4f"/>
+  </g>
+</svg>
