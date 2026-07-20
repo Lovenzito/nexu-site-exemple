@@ -10,6 +10,132 @@ const navLinks = [...document.querySelectorAll(".nav-link")];
 
 const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
 
+const colorSchemeQuery = window.matchMedia("(prefers-color-scheme: dark)");
+
+const themeToggle = document.querySelector(".theme-toggle");
+
+const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+
+const themeStorageKey = "nexomidia-theme";
+
+function getStoredTheme() {
+
+try {
+
+const storedTheme = window.localStorage.getItem(themeStorageKey);
+
+return storedTheme === "dark" || storedTheme === "light"
+
+? storedTheme
+
+: null;
+
+} catch {
+
+return null;
+
+}
+
+}
+
+function applyTheme(theme, persist = false) {
+
+const normalizedTheme = theme === "dark" ? "dark" : "light";
+
+const isDark = normalizedTheme === "dark";
+
+document.documentElement.dataset.theme = normalizedTheme;
+
+if (themeToggle) {
+
+themeToggle.setAttribute("aria-pressed", String(isDark));
+
+themeToggle.setAttribute(
+
+"aria-label",
+
+isDark ? "Ativar tema claro" : "Ativar tema escuro"
+
+);
+
+themeToggle.setAttribute(
+
+"title",
+
+isDark ? "Ativar tema claro" : "Ativar tema escuro"
+
+);
+
+}
+
+if (themeColorMeta) {
+
+themeColorMeta.setAttribute("content", isDark ? "#100b26" : "#ffffff");
+
+}
+
+if (persist) {
+
+try {
+
+window.localStorage.setItem(themeStorageKey, normalizedTheme);
+
+} catch {
+
+return;
+
+}
+
+}
+
+}
+
+const storedTheme = getStoredTheme();
+
+applyTheme(
+
+storedTheme || (colorSchemeQuery.matches ? "dark" : "light")
+
+);
+
+if (themeToggle) {
+
+themeToggle.addEventListener("click", () => {
+
+const nextTheme =
+
+document.documentElement.dataset.theme === "dark"
+
+? "light"
+
+: "dark";
+
+applyTheme(nextTheme, true);
+
+});
+
+}
+
+function handleSystemThemeChange(event) {
+
+if (!getStoredTheme()) {
+
+applyTheme(event.matches ? "dark" : "light");
+
+}
+
+}
+
+if (typeof colorSchemeQuery.addEventListener === "function") {
+
+colorSchemeQuery.addEventListener("change", handleSystemThemeChange);
+
+} else if (typeof colorSchemeQuery.addListener === "function") {
+
+colorSchemeQuery.addListener(handleSystemThemeChange);
+
+}
+
 function setMenuState(isOpen) {
 
 if (!menuToggle || !navigation) {

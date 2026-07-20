@@ -1,3 +1,5 @@
+Crie do zero um site profissional, responsivo e completo para uma empresa fictícia de marketing digital.
+
 ## Objetivo do projeto
 
 Desenvolver o site institucional de uma agência de marketing digital chamada **NexoMídia**, especializada em:
